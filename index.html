@@ -710,7 +710,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">Largest Contentful Paint</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-12-02">2 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-03">3 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -964,7 +964,7 @@ interface <dfn class="dfn-paneled idl-code" data-dfn-type="interface" data-expor
      <li data-md>
       <p>Let <var>entry</var> be the result of <a data-link-type="dfn" href="#create-a-largestcontentfulpaint-entry" id="ref-for-create-a-largestcontentfulpaint-entry">creating a LargestContentfulPaint entry</a> with <var>newCandidate</var>, <var>paintTimingInfo</var>, and <var>document</var>.</p>
      <li data-md>
-      <p><a data-link-type="dfn" href="https://w3c.github.io/performance-timeline/#dfn-queue-a-performanceentry" id="ref-for-dfn-queue-a-performanceentry">Queue the PerformanceEntry</a> <var>entry</var>.</p>
+      <p><a data-link-type="dfn" href="https://w3c.github.io/paint-timing/#queue-a-paint-timed-performanceentry" id="ref-for-queue-a-paint-timed-performanceentry">Queue a paint-timed PerformanceEntry</a> given <var>entry</var>.</p>
     </ol>
    </div>
    <div class="algorithm" data-algorithm="compute a new largest contentful paint candidate">
@@ -1420,6 +1420,7 @@ run the following steps:</p>
      <li><span class="dfn-paneled" id="77a05ba3">mark paint timing</span>
      <li><span class="dfn-paneled" id="0d1464b6">paint timing info</span>
      <li><span class="dfn-paneled" id="a2de40e9">pending image record</span>
+     <li><span class="dfn-paneled" id="c5343d08">queue a paint-timed PerformanceEntry</span>
      <li><span class="dfn-paneled" id="a9b574b7">request</span>
      <li><span class="dfn-paneled" id="85932d17">set of owned text nodes</span>
      <li><span class="dfn-paneled" id="03f41c8b">timing-eligible</span>
@@ -1431,7 +1432,6 @@ run the following steps:</p>
      <li><span class="dfn-paneled" id="fabd3046">duration</span>
      <li><span class="dfn-paneled" id="08a90f22">entryType</span>
      <li><span class="dfn-paneled" id="09c54b53">name</span>
-     <li><span class="dfn-paneled" id="3efa5dd7">queue the PerformanceEntry</span>
      <li><span class="dfn-paneled" id="cc7c9b78">startTime</span>
      <li><span class="dfn-paneled" id="de4bb79b">supportedEntryTypes</span>
     </ul>
@@ -1736,7 +1736,6 @@ let dfnPanelData = {
 "3b2ff63e": {"dfnID":"3b2ff63e","dfnText":"browsing context","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-document-bc"}],"title":"4.3. Determine the effective visual size of an element"}],"url":"https://html.spec.whatwg.org/multipage/document-sequences.html#concept-document-bc"},
 "3b786c72": {"dfnID":"3b786c72","dfnText":"exposed for paint timing","external":true,"refSections":[{"refs":[{"id":"ref-for-exposed-for-paint-timing"}],"title":"3.1. LargestContentfulPaint interface"},{"refs":[{"id":"ref-for-exposed-for-paint-timing\u2460"},{"id":"ref-for-exposed-for-paint-timing\u2461"}],"title":"4.2. Report Largest Contentful Paint"}],"url":"https://w3c.github.io/paint-timing/#exposed-for-paint-timing"},
 "3c11912e": {"dfnID":"3c11912e","dfnText":"stroke-image","external":true,"refSections":[{"refs":[{"id":"ref-for-propdef-stroke-image"}],"title":"4.2. Report Largest Contentful Paint"}],"url":"https://drafts.csswg.org/fill-stroke-3/#propdef-stroke-image"},
-"3efa5dd7": {"dfnID":"3efa5dd7","dfnText":"queue the PerformanceEntry","external":true,"refSections":[{"refs":[{"id":"ref-for-dfn-queue-a-performanceentry"}],"title":"4.2. Report Largest Contentful Paint"}],"url":"https://w3c.github.io/performance-timeline/#dfn-queue-a-performanceentry"},
 "4013a022": {"dfnID":"4013a022","dfnText":"this","external":true,"refSections":[{"refs":[{"id":"ref-for-this"},{"id":"ref-for-this\u2460"},{"id":"ref-for-this\u2461"},{"id":"ref-for-this\u2462"},{"id":"ref-for-this\u2463"},{"id":"ref-for-this\u2464"},{"id":"ref-for-this\u2465"},{"id":"ref-for-this\u2466"}],"title":"3.1. LargestContentfulPaint interface"}],"url":"https://webidl.spec.whatwg.org/#this"},
 "46c6a718": {"dfnID":"46c6a718","dfnText":"content box","external":true,"refSections":[{"refs":[{"id":"ref-for-content-box"}],"title":"4.3. Determine the effective visual size of an element"}],"url":"https://drafts.csswg.org/css-box-4/#content-box"},
 "55213b5b": {"dfnID":"55213b5b","dfnText":"request","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-request"}],"title":"2. Terminology"}],"url":"https://fetch.spec.whatwg.org/#concept-request"},
@@ -1768,6 +1767,7 @@ let dfnPanelData = {
 "a2de40e9": {"dfnID":"a2de40e9","dfnText":"pending image record","external":true,"refSections":[{"refs":[{"id":"ref-for-pending-image-record"},{"id":"ref-for-pending-image-record\u2460"}],"title":"4.2. Report Largest Contentful Paint"}],"url":"https://w3c.github.io/paint-timing/#pending-image-record"},
 "a9b574b7": {"dfnID":"a9b574b7","dfnText":"request","external":true,"refSections":[{"refs":[{"id":"ref-for-pending-image-record-request"},{"id":"ref-for-pending-image-record-request\u2460"}],"title":"4.2. Report Largest Contentful Paint"}],"url":"https://w3c.github.io/paint-timing/#pending-image-record-request"},
 "ae2a6342": {"dfnID":"ae2a6342","dfnText":"top-level browsing context","external":true,"refSections":[{"refs":[{"id":"ref-for-top-level-browsing-context"}],"title":"4.3. Determine the effective visual size of an element"}],"url":"https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-browsing-context"},
+"c5343d08": {"dfnID":"c5343d08","dfnText":"queue a paint-timed PerformanceEntry","external":true,"refSections":[{"refs":[{"id":"ref-for-queue-a-paint-timed-performanceentry"}],"title":"4.2. Report Largest Contentful Paint"}],"url":"https://w3c.github.io/paint-timing/#queue-a-paint-timed-performanceentry"},
 "cc7c9b78": {"dfnID":"cc7c9b78","dfnText":"startTime","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-performanceentry-starttime"}],"title":"3.1. LargestContentfulPaint interface"}],"url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-starttime"},
 "cf22a135": {"dfnID":"cf22a135","dfnText":"default paint timestamp","external":true,"refSections":[{"refs":[{"id":"ref-for-default-paint-timestamp"}],"title":"3.1. LargestContentfulPaint interface"}],"url":"https://w3c.github.io/paint-timing/#default-paint-timestamp"},
 "compute-a-new-largest-contentful-paint-candidate": {"dfnID":"compute-a-new-largest-contentful-paint-candidate","dfnText":"compute a new largest contentful paint candidate","external":false,"refSections":[{"refs":[{"id":"ref-for-compute-a-new-largest-contentful-paint-candidate"}],"title":"4.2. Report Largest Contentful Paint"}],"url":"#compute-a-new-largest-contentful-paint-candidate"},
@@ -2764,9 +2764,9 @@ let refsData = {
 "https://w3c.github.io/paint-timing/#pending-image-record-element": {"displayText":"element","export":true,"for_":["pending image record"],"level":"","normative":true,"shortname":"paint-timing","spec":"paint-timing","status":"anchor-block","text":"element","type":"dfn","url":"https://w3c.github.io/paint-timing/#pending-image-record-element"},
 "https://w3c.github.io/paint-timing/#pending-image-record-loadtime": {"displayText":"loadTime","export":true,"for_":["pending image record"],"level":"","normative":true,"shortname":"paint-timing","spec":"paint-timing","status":"anchor-block","text":"loadtime","type":"dfn","url":"https://w3c.github.io/paint-timing/#pending-image-record-loadtime"},
 "https://w3c.github.io/paint-timing/#pending-image-record-request": {"displayText":"request","export":true,"for_":["pending image record"],"level":"","normative":true,"shortname":"paint-timing","spec":"paint-timing","status":"anchor-block","text":"request","type":"dfn","url":"https://w3c.github.io/paint-timing/#pending-image-record-request"},
+"https://w3c.github.io/paint-timing/#queue-a-paint-timed-performanceentry": {"displayText":"queue a paint-timed PerformanceEntry","export":true,"for_":[],"level":"","normative":true,"shortname":"paint-timing","spec":"paint-timing","status":"anchor-block","text":"queue a paint-timed performanceentry","type":"dfn","url":"https://w3c.github.io/paint-timing/#queue-a-paint-timed-performanceentry"},
 "https://w3c.github.io/paint-timing/#set-of-owned-text-nodes": {"displayText":"set of owned text nodes","export":true,"for_":[],"level":"","normative":true,"shortname":"paint-timing","spec":"paint-timing","status":"anchor-block","text":"set of owned text nodes","type":"dfn","url":"https://w3c.github.io/paint-timing/#set-of-owned-text-nodes"},
 "https://w3c.github.io/paint-timing/#timing-eligible": {"displayText":"timing-eligible","export":true,"for_":[],"level":"","normative":true,"shortname":"paint-timing","spec":"paint-timing","status":"anchor-block","text":"timing-eligible","type":"dfn","url":"https://w3c.github.io/paint-timing/#timing-eligible"},
-"https://w3c.github.io/performance-timeline/#dfn-queue-a-performanceentry": {"displayText":"queue the PerformanceEntry","export":true,"for_":[],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"queue the performanceentry","type":"dfn","url":"https://w3c.github.io/performance-timeline/#dfn-queue-a-performanceentry"},
 "https://w3c.github.io/performance-timeline/#dom-performanceentry-duration": {"displayText":"duration","export":true,"for_":["PerformanceEntry"],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"duration","type":"attribute","url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-duration"},
 "https://w3c.github.io/performance-timeline/#dom-performanceentry-entrytype": {"displayText":"entryType","export":true,"for_":["PerformanceEntry"],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"entryType","type":"attribute","url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-entrytype"},
 "https://w3c.github.io/performance-timeline/#dom-performanceentry-name": {"displayText":"name","export":true,"for_":["PerformanceEntry"],"level":"2","normative":true,"shortname":"performance-timeline","spec":"performance-timeline-2","status":"anchor-block","text":"name","type":"attribute","url":"https://w3c.github.io/performance-timeline/#dom-performanceentry-name"},

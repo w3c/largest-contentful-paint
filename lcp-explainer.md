@@ -5,7 +5,7 @@ The [specification](https://w3c.github.io/largest-contentful-paint/) and the [ex
 This doc is about the rest: what time to measure from, and which page loads to count.
 It doesn't add anything to the specification.
 
-The choices here follow what [web-vitals](https://github.com/GoogleChrome/web-vitals/blob/main/src/onLCP.ts) does today.
+The choices here follow Google's Core Web Vitals definition of LCP.
 They are heuristics, so they can change over time.
 
 ## The basic value
@@ -24,24 +24,23 @@ A prerendered page can paint its largest content before the user sees the page.
 Measure from activation instead of navigation start.
 Subtract [`activationStart`](https://wicg.github.io/nav-speculation/prerendering.html#dom-performancenavigationtiming-activationstart) from the navigation timing entry, and clamp the result at zero, because the content can paint before activation.
 `activationStart` is zero for a page that was not prerendered, so the same calculation works for every load.
-web-vitals waits for the `prerenderingchange` event before it starts observing a prerendered page.
+Wait for the `prerenderingchange` event before observing a prerendered page.
 
 ## Pages loaded in the background
 
 A page opened in a background tab paints while the user is not looking at it.
 The specification's [limitations](https://w3c.github.io/largest-contentful-paint/#limitations) section notes that these loads report larger values than expected.
-web-vitals does not report LCP for these loads.
-It ignores any entry whose render time is later than the first time the page was hidden.
+Core Web Vitals does not report LCP for these loads.
+Ignore any entry whose render time is later than the first time the page was hidden.
 A page that is already hidden when the code runs is treated as hidden from the start.
-Where the browser supports `visibility-state` entries, web-vitals reads the first hidden time from them, which also covers a hidden period before the code ran.
+Where the browser supports `visibility-state` entries, reading the first hidden time from them also covers a hidden period before the code ran.
 
-Measuring from the first time the page became visible is a possible alternative, but web-vitals does not do this.
+Measuring from the first time the page became visible is a possible alternative, though Core Web Vitals does not do this.
 
 ## Back-forward cache restorations
 
 A page restored from the back-forward cache gets no new `largest-contentful-paint` entries, because the API follows document loads.
-To report a value for the restore, web-vitals starts from the `timeStamp` of the `pageshow` event with `persisted` set to `true`.
-It waits two animation frames and reports `performance.now()` minus that time stamp.
+To report a value for the restore, start from the `timeStamp` of the `pageshow` event with `persisted` set to `true`, wait two animation frames, and report `performance.now()` minus that time stamp.
 This measures the time to the next frame after the restore, not the paint of the largest content.
 
 ## Soft navigations
@@ -51,8 +50,8 @@ It adds `soft-navigation` entries and `interaction-contentful-paint` entries.
 Each `interaction-contentful-paint` entry carries a `largestContentfulPaint` for the content painted after an interaction, which gives a "soft LCP" for each soft navigation.
 A `soft-navigation` entry also returns the largest of these through `getLargestInteractionContentfulPaint()`.
 
-When soft navigation reporting is turned on, web-vitals starts a new LCP value for each `soft-navigation` entry.
-It only uses `interaction-contentful-paint` entries whose `interactionId` matches that soft navigation.
+To report LCP per soft navigation, start a new LCP value for each `soft-navigation` entry.
+Only use `interaction-contentful-paint` entries whose `interactionId` matches that soft navigation.
 The value is the `renderTime` of the entry's `largestContentfulPaint` minus the `startTime` of the `interaction-contentful-paint` entry.
 
 ## Example
@@ -94,7 +93,7 @@ onActivated(() => {
 `lcp` stays `undefined` until an entry counts, and stays `undefined` for a page that was hidden from the start.
 Before reporting, process any entries returned by the observer's `takeRecords()` the same way.
 This example only checks visibility from the time it runs.
-Code that loads late can miss an earlier hidden period unless it reads `visibility-state` entries as web-vitals does.
+Code that loads late can miss an earlier hidden period unless it reads `visibility-state` entries.
 
 ## Further reading
 

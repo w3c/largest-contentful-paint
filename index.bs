@@ -359,4 +359,6 @@ In order to <dfn export>create a {{LargestContentfulPaint}} entry</dfn>, the use
 Security & privacy considerations {#sec-security}
 =================================================
 
-This API relies on Paint Timing for its underlying primitives. Unlike the similar API Element Timing, LCP may expose timing details of some elements with small sizes, if they are still the largest elements to be painted up until that point in the page's loading. That does not seem to expose any sensitive information beyond what Element Timing already enables.
+This API relies on [[PAINT-TIMING]] for its underlying primitives—including {{PaintTimingMixin}} ({{PaintTimingMixin/paintTime}}, {{PaintTimingMixin/presentationTime}}, and {{PaintTimingMixin/renderTime}}), {{LargestContentfulPaint/loadTime}}, and element exposure checks—and inherits the considerations described in [[PAINT-TIMING#sec-security]] (covering image load timing, cross-origin isolation and timestamp coarsening for presentation timing, platform display cadence, and cross-frame and DOM boundary isolation).
+
+Unlike the similar API [[ELEMENT-TIMING]] (see [[ELEMENT-TIMING#sec-security]]), LCP does not require explicit element annotation and may expose timing details of some elements with small sizes, if they are still the largest elements to be painted up until that point in the page's loading. That does not expose sensitive information beyond what [[PAINT-TIMING]] and [[ELEMENT-TIMING]] already enable.

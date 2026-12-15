@@ -37,6 +37,8 @@ urlPrefix: https://dom.spec.whatwg.org; spec: DOM;
     type: attribute; for: Element;
         text: element id; url: #dom-element-id;
     type: dfn; url: #concept-event-dispatch; text: event dispatch algorithm;
+urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
+    type: attribute; for: PaintTimingMixin; url: #dom-painttimingmixin-rendertime; text: renderTime;
 urlPrefix: https://wicg.github.io/event-timing; spec: EVENT-TIMING;
     type: dfn; url: #has-dispatched-input-event; text: has dispatched input event;
 urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH;
@@ -155,7 +157,6 @@ Largest Contentful Paint involves the following new interface:
 [Exposed=Window]
 interface LargestContentfulPaint : PerformanceEntry {
     readonly attribute DOMHighResTimeStamp loadTime;
-    readonly attribute DOMHighResTimeStamp renderTime;
     readonly attribute unsigned long size;
     readonly attribute DOMString id;
     readonly attribute DOMString url;
@@ -177,11 +178,9 @@ The {{PerformanceEntry/entryType}} attribute's getter must return the {{DOMStrin
 
 The {{PerformanceEntry/name}} attribute's getter must return the empty string.
 
-The {{PerformanceEntry/startTime}} attribute's getter must return the value of [=this=]'s {{LargestContentfulPaint/renderTime}}.
+The {{PerformanceEntry/startTime}} attribute's getter must return the value of [=this=]'s {{PaintTimingMixin/renderTime}}.
 
 The {{PerformanceEntry/duration}} attribute's getter must return 0.
-
-The {{LargestContentfulPaint/renderTime}} attribute must return the [=default paint timestamp=] given [=this=]'s [=PaintTimingMixin/paint timing info=].
 
 The {{LargestContentfulPaint/loadTime}} attribute must return the value of [=this=]'s [=LargestContentfulPaint/loadTime=].
 

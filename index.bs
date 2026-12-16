@@ -13,47 +13,16 @@ Test Suite: https://github.com/web-platform-tests/wpt/tree/master/largest-conten
 Abstract: This document defines an API that enables monitoring the largest paint an element triggered on screen.
 Default Highlight: js
 Include Mdn Panels: no
+Complain About: accidental-2119 yes
+</pre>
+
+<pre class=link-defaults>
+spec:dom; type:dfn; for:/; text:document
+spec:dom; type:dfn; for:/; text:element
+spec:css-color-3; type:dfn; text:transparent
 </pre>
 
 <pre class=anchors>
-urlPrefix: https://w3c.github.io/performance-timeline/; spec: PERFORMANCE-TIMELINE-2;
-    type: interface; url: #the-performanceentry-interface; text: PerformanceEntry;
-    type: attribute; for: PerformanceEntry;
-        text: name; url: #dom-performanceentry-name;
-        text: entryType; url: #dom-performanceentry-entrytype;
-        text: startTime; url: #dom-performanceentry-starttime;
-        text: duration; url: #dom-performanceentry-duration;
-    type: attribute; for: PerformanceObserver;
-        text: supportedEntryTypes; url: #supportedentrytypes-attribute;
-urlPrefix: https://wicg.github.io/element-timing/; spec: ELEMENT-TIMING;
-    type: dfn; url: #sec-elements-exposed; text: exposed;
-    type: dfn; url: #get-an-element; text: get an element;
-urlPrefix: https://w3c.github.io/hr-time; spec: HR-TIME;
-    type: dfn; url: #dfn-current-high-resolution-time; text: current high resolution time;
-    type: interface; url: #dom-domhighrestimestamp; text: DOMHighResTimeStamp;
-urlPrefix: https://dom.spec.whatwg.org; spec: DOM;
-    type: dfn; url: #concept-document; text: Document;
-    type: dfn; url: #concept-element; text: Element;
-    type: attribute; for: Element;
-        text: element id; url: #dom-element-id;
-    type: dfn; url: #concept-event-dispatch; text: event dispatch algorithm;
-urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
-    type: attribute; for: PaintTimingMixin; url: #dom-painttimingmixin-rendertime; text: renderTime;
-urlPrefix: https://wicg.github.io/event-timing; spec: EVENT-TIMING;
-    type: dfn; url: #has-dispatched-input-event; text: has dispatched input event;
-urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH;
-    type: dfn; url: #dom-request-url; text: request URL
-urlPrefix: https://html.spec.whatwg.org/multipage/webappapis.html; spec: html;
-    type: dfn; text: relevant global object; url: concept-relevant-global;
-    type: attribute; for: img;
-        text: naturalWidth; url: #dom-img-naturalwidth;
-        text: naturalHeight; url: #dom-img-naturalheight;
-        text: width; url: #dom-img-width;
-        text: height; url: #dom-img-height;
-urlPrefix: https://www.w3.org/TR/css-backgrounds-3/; spec: CSS-BACKGROUNDS-3;
-    type: dfn; text: background-image; url: #propdef-background-image;
-urlPrefix: https://drafts.csswg.org/css-color-3/; spec: CSS-COLOR-3;
-    type: dfn; text: transparent;
 urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
     type: dfn; url:#set-of-owned-text-nodes; text: set of owned text nodes
     type: dfn; url:#pending-image-record; text: pending image record
@@ -121,7 +90,7 @@ The LargestContentfulPaint API is based on heuristics. As such, it is error pron
 The LargestContentfulPaint API is based on document loads. Therefore it is not reset on:
 
  * Back-forward cache, or bfcache, restorations.
- * Same document history navigations as used within within rich, JavaScript, applications.
+ * Same document history navigations as used within rich, JavaScript, applications.
 
 When using the LargestContentfulPaint API you may wish to consider how to handle these, outside of this API, since users may consider them as page loads.
 
@@ -214,7 +183,7 @@ Modifications to the DOM specification {#sec-modifications-DOM}
 <em>This section will be removed once the [[DOM]] specification has been modified.</em>
 
 <div algorithm="additions to event dispatch">
-    We modify the <a>event dispatch algorithm</a> as follows.
+    We modify the [=dispatch|event dispatch algorithm=] as follows.
 
     Right after step 1, we add the following step:
 
@@ -303,7 +272,7 @@ run the following steps:
         1. Let |rootHeight| be |root|'s <a>visual viewport</a>'s height, excluding any scrollbars.
         1. If |size| is equal to |rootWidth| times |rootHeight|, return null.
 
-            Note: [=background-image=] that cover the entire <a>visual viewport</a> are excluded.
+            Note: 'background-image's that cover the entire <a>visual viewport</a> are excluded.
 
         1. If |imageRequest| is not null, run the following steps to adjust for image position and upscaling:
             1. Let |concreteDimensions| be |imageRequest|'s [=concrete object size=] within |element|.
@@ -316,7 +285,7 @@ run the following steps:
 
                 Note: This heuristic tests whether the image resource contains sufficient data to be seen as contentful to the user. It compares the transferred file size with the image's unclipped, pre-transform rendered layout size (excluding element decorations, letterboxing, CSS transforms, and viewport clipping). Images which encode a very large number of pixels within a very small number of bytes are typically low-content backgrounds, gradients, or placeholders, and are not considered as LCP candidates.
 
-            1. Let |clientContentRect| be the smallest {{DOMRectReadOnly}} containing |visibleDimensions| with |element|'s [=transforms=] applied.
+            1. Let |clientContentRect| be the smallest {{DOMRectReadOnly}} containing |visibleDimensions| with the CSS 'transform's of |element| and its ancestors applied.
             1. Let |intersectingClientContentRect| be the intersection of |clientContentRect| with |intersectionRect|.
             1. Set |width| to |intersectingClientContentRect|'s {{DOMRectReadOnly/width}}, rounded up to the nearest integer.
             1. Set |height| to |intersectingClientContentRect|'s {{DOMRectReadOnly/height}}, rounded up to the nearest integer.
@@ -346,11 +315,11 @@ In order to <dfn export>create a {{LargestContentfulPaint}} entry</dfn>, the use
     : Output
     ::  A {{LargestContentfulPaint}}
         1. Let |url| be the empty string.
-        1. If |candidate|'s [=largest contentful paint candidate/request=] is not null, set |url| to be |candidate|'s [=largest contentful paint candidate/request=]'s [=request URL=].
+        1. If |candidate|'s [=largest contentful paint candidate/request=] is not null, set |url| to be |candidate|'s [=largest contentful paint candidate/request=]'s [=request/URL=].
         1. Let |entry| be a new {{LargestContentfulPaint}} entry with |document|'s [=relevant realm=], whose [=PaintTimingMixin/paint timing info=] is |paintTimingInfo|, with its
             * {{LargestContentfulPaint/size}} set to |candidate|'s [=largest contentful paint candidate/size=],
             * {{LargestContentfulPaint/url}} set to |url|,
-            * {{LargestContentfulPaint/id}} set to |candidate|'s [=largest contentful paint candidate/element=]'s <a attribute for=Element>element id</a>,
+            * {{LargestContentfulPaint/id}} set to |candidate|'s [=largest contentful paint candidate/element=]'s {{Element/id}},
             * {{LargestContentfulPaint/loadTime}} set to |candidate|'s [=largest contentful paint candidate/loadTime=],
             * and {{LargestContentfulPaint/element}} set to |candidate|'s [=largest contentful paint candidate/element=].
         1. Return |entry|.

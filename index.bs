@@ -226,13 +226,13 @@ Report Largest Contentful Paint {#sec-report-largest-contentful-paint}
 ----------------------------------------------------------------------
 
 <div export algorithm="report largest contentful paint">
-    When asked to <dfn>report largest contentful paint</dfn> given a {{Document}} |document|, a [=/paint timing info=] |paintTimingInfo|, an [=ordered set=] of [=pending image records=] |paintedImages|, and an [=ordered set=] of [=/elements=] |paintedTextNodes|, perform the following steps:
+    When asked to <dfn>report largest contentful paint</dfn> given a {{Document}} |document|, a [=/paint timing info=] |paintTimingInfo|, an [=ordered set=] of [=pending image records=] |paintedImages|, and an [=ordered set=] of [=/elements=] |paintedTextElements|, perform the following steps:
 
-        Note: Each pending image record in |paintedImages| and text element in |paintedTextNodes| will only be reported exactly once, from [=mark paint timing=], for the first paint where the element is considered paintable (i.e. has opacity and visibility) and contentful (i.e. image resource or blocking fonts are sufficiently loaded).
+        Note: Each pending image record in |paintedImages| and text element in |paintedTextElements| will only be reported exactly once, from [=mark paint timing=], for the first paint where the element is considered paintable (i.e. has opacity and visibility) and contentful (i.e. image resource or blocking fonts are sufficiently loaded).
 
     1. Let |window| be |document|’s [=relevant global object=].
     1. If either of |window|'s [=has dispatched scroll event=] or [=has dispatched input event=] is true, return.
-    1. Let |newCandidate| be the result of [=computing a new largest contentful paint candidate=] given |document|, |paintedImages|, |paintedTextNodes|, and |document|'s [=current largest contentful paint candidate=].
+    1. Let |newCandidate| be the result of [=computing a new largest contentful paint candidate=] given |document|, |paintedImages|, |paintedTextElements|, and |document|'s [=current largest contentful paint candidate=].
     1. If |newCandidate| is null, return.
     1. Set |document|'s [=current largest contentful paint candidate=] to |newCandidate|.
     1. Let |entry| be the result of [=creating a LargestContentfulPaint entry=] with |newCandidate|, |paintTimingInfo|, and |document|.
@@ -240,7 +240,7 @@ Report Largest Contentful Paint {#sec-report-largest-contentful-paint}
 </div>
 
 <div algorithm>
-    To <dfn export>compute a new largest contentful paint candidate</dfn>, given a {{Document}} |document|, an [=ordered set=] of [=pending image records=] |paintedImages|, an [=ordered set=] of [=/elements=] |paintedTextNodes|, and a [=largest contentful paint candidate=] or null |currentCandidate|, perform the following steps. They return a [=largest contentful paint candidate=] or null.
+    To <dfn export>compute a new largest contentful paint candidate</dfn>, given a {{Document}} |document|, an [=ordered set=] of [=pending image records=] |paintedImages|, an [=ordered set=] of [=/elements=] |paintedTextElements|, and a [=largest contentful paint candidate=] or null |currentCandidate|, perform the following steps. They return a [=largest contentful paint candidate=] or null.
 
     1. Let |currentSize| be |currentCandidate|'s [=largest contentful paint candidate/size=] if |currentCandidate| is not null or 0 otherwise.
     1. Let |largestSize| be |currentSize|.
@@ -260,17 +260,17 @@ Report Largest Contentful Paint {#sec-report-largest-contentful-paint}
             1. [=largest contentful paint candidate/height=] set to |result|'s [=effective visual size result/height=].
             1. [=largest contentful paint candidate/request=] set to |record|'s [=pending image record/request=].
             1. [=largest contentful paint candidate/loadTime=] set to |record|'s [=pending image record/loadTime=].
-    1. [=list/For each=] |textNode| of |paintedTextNodes|,
-        1. If |textNode| is not [=exposed for paint timing=], given |document|, continue.
-        1. If |textNode| has [=alpha channel=] value <=0 or [=opacity=] value <=0:
-            1. If |textNode|'s <a property>text-shadow</a> value is none, |textNode|'s 'stroke-color' value is [=transparent=] and |textNode|'s 'stroke-image' value is none, continue.
-        1. Let |intersectionRect| be the union of the border boxes of all {{Text}} <a>nodes</a> in |textNode|'s <a>set of owned text nodes</a>, intersected with the visual viewport.
-        1. Let |result| be the [=effective visual size=] of |textNode| given |intersectionRect|, null, and |document|.
+    1. [=list/For each=] |element| of |paintedTextElements|,
+        1. If |element| is not [=exposed for paint timing=], given |document|, continue.
+        1. If |element| has [=alpha channel=] value <=0 or [=opacity=] value <=0:
+            1. If |element|'s <a property>text-shadow</a> value is none, |element|'s 'stroke-color' value is [=transparent=] and |element|'s 'stroke-image' value is none, continue.
+        1. Let |intersectionRect| be the union of the border boxes of all {{Text}} <a>nodes</a> in |element|'s <a>set of owned text nodes</a>, intersected with the visual viewport.
+        1. Let |result| be the [=effective visual size=] of |element| given |intersectionRect|, null, and |document|.
         1. If |result| is null, continue.
         1. If |result|'s [=effective visual size result/size=] is less than or equal to |largestSize|, continue.
         1. Set |largestSize| to |result|'s [=effective visual size result/size=].
         1. Set |newCandidate| to be a new [=largest contentful paint candidate=] with the following values:
-            1. [=largest contentful paint candidate/element=] set to |textNode|.
+            1. [=largest contentful paint candidate/element=] set to |element|.
             1. [=largest contentful paint candidate/size=] set to |result|'s [=effective visual size result/size=].
             1. [=largest contentful paint candidate/width=] set to |result|'s [=effective visual size result/width=].
             1. [=largest contentful paint candidate/height=] set to |result|'s [=effective visual size result/height=].

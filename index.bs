@@ -5,6 +5,7 @@ Shortname: largest-contentful-paint
 Group: webperf
 Level: none
 Editor: Yoav Weiss, Shopify https://shopify.com, yoav@yoav.ws, w3cid 58673
+Editor: Michal Mocny, Google https://google.com, mmocny@chromium.org, w3cid 110398
 Former Editor: Nicolás Peña Moreno, Google https://google.com, npm@chromium.org, w3cid 103755
 TR: https://www.w3.org/TR/largest-contentful-paint
 URL: https://w3c.github.io/largest-contentful-paint/

@@ -23,15 +23,6 @@ spec:dom; type:dfn; for:/; text:element
 spec:css-color-3; type:dfn; text:transparent
 </pre>
 
-<pre class=anchors>
-urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
-    type: dfn; url:#set-of-owned-text-nodes; text: set of owned text nodes
-    type: dfn; url:#pending-image-record; text: pending image record
-    type: dfn; for:pending image record; url:#pending-image-record-element; text: element
-    type: dfn; for:pending image record; url:#pending-image-record-loadtime; text: loadTime
-    type: dfn; for:pending image record; url:#pending-image-record-request; text: request
-</pre>
-
 Introduction {#sec-intro}
 =====================
 

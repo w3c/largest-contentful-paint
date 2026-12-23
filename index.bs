@@ -30,6 +30,8 @@ urlPrefix: https://w3c.github.io/paint-timing/; spec: PAINT-TIMING;
     type: dfn; for:pending image record; url:#pending-image-record-element; text: element
     type: dfn; for:pending image record; url:#pending-image-record-loadtime; text: loadTime
     type: dfn; for:pending image record; url:#pending-image-record-request; text: request
+urlPrefix: https://w3c.github.io/event-timing/; spec: EVENT-TIMING;
+    type: dfn; for:Window; url:#window-last-input-or-scroll-time; text: last input or scroll time
 </pre>
 
 Introduction {#sec-intro}
@@ -175,23 +177,6 @@ This specification also extends {{Document}} by adding to it:
 Processing model {#sec-processing-model}
 ========================================
 
-Each {{Window}} has <dfn>has dispatched scroll event</dfn>, a boolean which is initially set to false.
-
-
-Modifications to the DOM specification {#sec-modifications-DOM}
----------------------------------------------------------------
-
-<em>This section will be removed once the [[DOM]] specification has been modified.</em>
-
-<div algorithm="additions to event dispatch">
-    We modify the [=dispatch|event dispatch algorithm=] as follows.
-
-    Right after step 1, we add the following step:
-
-    * If |target|'s [=relevant global object=] is a {{Window}} object, <var ignore>event</var>'s {{Event/type}} is {{Document/scroll}} and its {{Event/isTrusted}} is true, set |target|'s [=relevant global object=]'s [=has dispatched scroll event=] to true.
-</div>
-
-
 Report Largest Contentful Paint {#sec-report-largest-contentful-paint}
 ----------------------------------------------------------------------
 
@@ -201,7 +186,7 @@ Report Largest Contentful Paint {#sec-report-largest-contentful-paint}
         Note: Each pending image record in |paintedImages| and text element in |paintedTextElements| will only be reported exactly once, from [=mark paint timing=], for the first paint where the element is considered paintable (i.e. has opacity and visibility) and contentful (i.e. image resource or blocking fonts are sufficiently loaded).
 
     1. Let |window| be |document|’s [=relevant global object=].
-    1. If either of |window|'s [=has dispatched scroll event=] or [=has dispatched input event=] is true, return.
+    1. If |window|'s [=Window/last input or scroll time=] is not null, return.
     1. Let |newCandidate| be the result of [=computing a new largest contentful paint candidate=] given |document|, |paintedImages|, |paintedTextElements|, and |document|'s [=current largest contentful paint candidate=].
     1. If |newCandidate| is null, return.
     1. Set |document|'s [=current largest contentful paint candidate=] to |newCandidate|.

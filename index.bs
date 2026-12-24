@@ -103,12 +103,12 @@ Terminology {#sec-terminology}
 A <dfn export>largest contentful paint candidate</dfn> is a [=struct=] containing the
 following members:
 
-* <dfn for="largest contentful paint candidate">element</dfn>, an [=/element=]
-* <dfn for="largest contentful paint candidate">size</dfn>, a [=/number=]
-* <dfn for="largest contentful paint candidate">width</dfn>, a [=/number=]
-* <dfn for="largest contentful paint candidate">height</dfn>, a [=/number=]
-* <dfn for="largest contentful paint candidate">request</dfn>, a [=/Request=] or null
-* <dfn for="largest contentful paint candidate">loadTime</dfn>, a [=/number=]
+* <dfn export for="largest contentful paint candidate">element</dfn>, an [=/element=]
+* <dfn export for="largest contentful paint candidate">size</dfn>, a [=/number=]
+* <dfn export for="largest contentful paint candidate">width</dfn>, a [=/number=]
+* <dfn export for="largest contentful paint candidate">height</dfn>, a [=/number=]
+* <dfn export for="largest contentful paint candidate">request</dfn>, a [=/Request=] or null
+* <dfn export for="largest contentful paint candidate">loadTime</dfn>, a [=/number=]
 
 Note: A [=largest contentful paint candidate=]'s [=largest contentful paint candidate/element=] can be stored weakly to prevent leaking elements that have been removed from the DOM.
 

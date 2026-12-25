@@ -5,7 +5,7 @@
   <title>Largest Contentful Paint</title>
   <meta content="ED" name="w3c-status">
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
-  <meta content="Bikeshed version 88d7408cd, updated Thu Dec 10 22:35:56 2026 +0000" name="generator">
+  <meta content="Bikeshed version b7db7e507, updated Mon Dec 21 19:47:47 2026 -0800" name="generator">
   <link href="https://www.w3.org/TR/largest-contentful-paint" rel="canonical">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
@@ -710,7 +710,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">Largest Contentful Paint</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-12-21">21 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-25">25 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -860,17 +860,17 @@ observer.observe({entryTypes: ['largest-contentful-paint']});
 following members:</p>
    <ul>
     <li data-md>
-     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-noexport id="largest-contentful-paint-candidate-element">element</dfn>, an <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-element" id="ref-for-concept-element">element</a></p>
+     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-export id="largest-contentful-paint-candidate-element">element</dfn>, an <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-element" id="ref-for-concept-element">element</a></p>
     <li data-md>
-     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-noexport id="largest-contentful-paint-candidate-size">size</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number">number</a></p>
+     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-export id="largest-contentful-paint-candidate-size">size</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number">number</a></p>
     <li data-md>
-     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-noexport id="largest-contentful-paint-candidate-width">width</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number①">number</a></p>
+     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-export id="largest-contentful-paint-candidate-width">width</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number①">number</a></p>
     <li data-md>
-     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-noexport id="largest-contentful-paint-candidate-height">height</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number②">number</a></p>
+     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-export id="largest-contentful-paint-candidate-height">height</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number②">number</a></p>
     <li data-md>
-     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-noexport id="largest-contentful-paint-candidate-request">request</dfn>, a <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-request" id="ref-for-concept-request">Request</a> or null</p>
+     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-export id="largest-contentful-paint-candidate-request">request</dfn>, a <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-request" id="ref-for-concept-request">Request</a> or null</p>
     <li data-md>
-     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-noexport id="largest-contentful-paint-candidate-loadtime">loadTime</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number③">number</a></p>
+     <p><dfn class="dfn-paneled" data-dfn-for="largest contentful paint candidate" data-dfn-type="dfn" data-export id="largest-contentful-paint-candidate-loadtime">loadTime</dfn>, a <a data-link-type="dfn" href="https://drafts.csswg.org/css-values-4/#number" id="ref-for-number③">number</a></p>
    </ul>
    <p class="note" role="note"><span class="marker">Note:</span> A <a data-link-type="dfn" href="#largest-contentful-paint-candidate" id="ref-for-largest-contentful-paint-candidate">largest contentful paint candidate</a>’s <a data-link-type="dfn" href="#largest-contentful-paint-candidate-element" id="ref-for-largest-contentful-paint-candidate-element">element</a> can be stored weakly to prevent leaking elements that have been removed from the DOM.</p>
    <h2 class="heading settled" data-level="3" id="sec-largest-contentful-paint"><span class="secno">3. </span><span class="content">Largest Contentful Paint</span><a class="self-link" href="#sec-largest-contentful-paint"></a></h2>

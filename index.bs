@@ -138,7 +138,7 @@ LargestContentfulPaint includes PaintTimingMixin;
 </pre>
 
 Each {{LargestContentfulPaint}} object has these associated concepts:
-* A <dfn for="LargestContentfulPaint">size</dfn>, initially set to 0.
+* A <dfn for="LargestContentfulPaint">size</dfn>, a [=/number=], initially set to 0.
 * A <dfn for="LargestContentfulPaint">loadTime</dfn>, initially set to 0.
 * An <dfn for="LargestContentfulPaint">id</dfn>, initially set to the empty string.
 * A <dfn for="LargestContentfulPaint">url</dfn>, initially set to the empty string.
@@ -154,7 +154,9 @@ The {{PerformanceEntry/duration}} attribute's getter must return 0.
 
 The {{LargestContentfulPaint/loadTime}} attribute must return the value of [=this=]'s [=LargestContentfulPaint/loadTime=].
 
-The {{LargestContentfulPaint/size}} attribute must return the value of [=this=]'s [=LargestContentfulPaint/size=].
+The {{LargestContentfulPaint/size}} attribute's getter must return [=this=]'s [=LargestContentfulPaint/size=], rounded to the nearest integer (rounding half towards positive infinity).
+
+Note: The internal [=effective visual size=] and [=LargestContentfulPaint/size=] preserve full precision during candidate computation; integer rounding is deferred until the value is exposed via the {{LargestContentfulPaint/size}} attribute.
 
 The {{LargestContentfulPaint/id}} attribute must return the value of [=this=]'s [=LargestContentfulPaint/id=].
 
@@ -265,8 +267,8 @@ run the following steps:
     ::  |document|, a <a>Document</a>
     : Output
     ::  An <dfn>effective visual size result</dfn>, which is a [=struct=] with items <dfn for="effective visual size result">size</dfn> (a [=/number=]), <dfn for="effective visual size result">width</dfn> (a [=/number=]), and <dfn for="effective visual size result">height</dfn> (a [=/number=]), representing the effective visual size, width, and height to report for Largest Contentful Paint, in pixels; or null if the element should not be an LCP candidate.
-        1. Let |width| be |intersectionRect|'s {{DOMRectReadOnly/width}}, rounded up to the nearest integer.
-        1. Let |height| be |intersectionRect|'s {{DOMRectReadOnly/height}}, rounded up to the nearest integer.
+        1. Let |width| be |intersectionRect|'s {{DOMRectReadOnly/width}}.
+        1. Let |height| be |intersectionRect|'s {{DOMRectReadOnly/height}}.
         1. Let |size| be <code>|width| * |height|</code>.
         1. Let |root| be |document|'s <a for="Document">browsing context</a>'s <a>top-level browsing context</a>'s <a>active document</a>.
         1. Let |rootWidth| be |root|'s <a>visual viewport</a>'s width, excluding any scrollbars.
@@ -288,8 +290,8 @@ run the following steps:
 
             1. Let |clientContentRect| be the smallest {{DOMRectReadOnly}} containing |visibleDimensions| with the CSS 'transform's of |element| and its ancestors applied.
             1. Let |intersectingClientContentRect| be the intersection of |clientContentRect| with |intersectionRect|.
-            1. Set |width| to |intersectingClientContentRect|'s {{DOMRectReadOnly/width}}, rounded up to the nearest integer.
-            1. Set |height| to |intersectingClientContentRect|'s {{DOMRectReadOnly/height}}, rounded up to the nearest integer.
+            1. Set |width| to |intersectingClientContentRect|'s {{DOMRectReadOnly/width}}.
+            1. Set |height| to |intersectingClientContentRect|'s {{DOMRectReadOnly/height}}.
             1. Set |size| to <code>|width| * |height|</code>.
 
                 Note: This ensures that we only intersect with the image itself and not with the element's decorations.
@@ -318,7 +320,7 @@ In order to <dfn export>create a {{LargestContentfulPaint}} entry</dfn>, the use
         1. Let |url| be the empty string.
         1. If |candidate|'s [=largest contentful paint candidate/request=] is not null, set |url| to be |candidate|'s [=largest contentful paint candidate/request=]'s [=request/URL=].
         1. Let |entry| be a new {{LargestContentfulPaint}} entry with |document|'s [=relevant realm=], whose [=PaintTimingMixin/paint timing info=] is |paintTimingInfo|, with its
-            * {{LargestContentfulPaint/size}} set to |candidate|'s [=largest contentful paint candidate/size=],
+            * [=LargestContentfulPaint/size=] set to |candidate|'s [=largest contentful paint candidate/size=],
             * {{LargestContentfulPaint/url}} set to |url|,
             * {{LargestContentfulPaint/id}} set to |candidate|'s [=largest contentful paint candidate/element=]'s {{Element/id}},
             * {{LargestContentfulPaint/loadTime}} set to |candidate|'s [=largest contentful paint candidate/loadTime=],

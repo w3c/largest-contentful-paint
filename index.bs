@@ -52,7 +52,9 @@ The algorithm used for this API keeps track of the content seen so far. Whenever
 Usage example {#sec-example}
 ------------------------
 
-The following example shows an image and a large body of text. The developer then registers an observer that gets candidate entries for the largest paint while the page is loading.
+The browser may paint the image or paragraph before the script registers the observer.
+Setting {{PerformanceObserverInit/buffered}} to <code>true</code> lets the observer receive
+buffered {{LargestContentfulPaint}} entries as well as new ones.
 
 <xmp class="example highlight" highlight=html>
     <img src="large_image.jpg">
@@ -64,7 +66,7 @@ The following example shows an image and a large body of text. The developer the
       let lastEntry = perfEntries[perfEntries.length - 1];
       // Process the latest candidate for largest contentful paint
     });
-    observer.observe({entryTypes: ['largest-contentful-paint']});
+    observer.observe({type: 'largest-contentful-paint', buffered: true});
     </script>
 </xmp>
 
@@ -136,6 +138,11 @@ Each {{LargestContentfulPaint}} object has these associated concepts:
 * An <dfn for="LargestContentfulPaint">element</dfn> containing the associated {{Element}}, initially set to <code>null</code>.
 
 The {{PerformanceEntry/entryType}} attribute's getter must return the {{DOMString}} <code>"largest-contentful-paint"</code>.
+
+Note: The [=performance entry buffer=] for <code>"largest-contentful-paint"</code> holds
+the first 150 entries, as specified in [[TIMING-ENTRYTYPES-REGISTRY#registry]].
+{{Performance/getEntriesByType()|performance.getEntriesByType()}} excludes this entry type.
+To read the buffered entries, use {{PerformanceObserver}} as shown in [[#sec-example]].
 
 The {{PerformanceEntry/name}} attribute's getter must return the empty string.
 
